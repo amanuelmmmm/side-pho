@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      background-color: black;
+    }
+    .masonry-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .masonry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-auto-rows: 10px;
+      grid-gap: 16px;
+    }
+
+    .masonry-item {
+      position: relative;
+      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      grid-row-end: span var(--span);
+    }
+
+    .masonry-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .masonry-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .masonry-item-content {
+      padding: 15px;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.8) 0%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      color: white;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .masonry-item-title {
+      font-weight: 600;
+      margin: 0 0 5px 0;
+      font-size: 16px;
+    }
+
+    .masonry-item-description {
+      font-size: 14px;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    /* Options for different item heights */
+    .masonry-item.small {
+      --span: 15;
+    }
+
+    .masonry-item.medium {
+      --span: 20;
+    }
+
+    .masonry-item.large {
+      --span: 30;
+    }
+
+    /* Dark mode adjustments */
+    @media (prefers-color-scheme: dark) {
+      .masonry-item {
+        background-color: #222;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .masonry-item:hover {
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      .masonry-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        grid-gap: 12px;
+      }
+
+      .masonry-item.small {
+        --span: 12;
+      }
+
+      .masonry-item.medium {
+        --span: 16;
+      }
+
+      .masonry-item.large {
+        --span: 24;
+      }
+    }
+  </style>
+  <body>
+    <div class="masonry-container">
+      <div class="masonry-grid">
+        <div class="masonry-item small">
+          <img src="648efd6930d04fe1b8c6219016b4e170.jpg" alt="Nature image" />
+          <div class="masonry-item-content">
+            <h3 class="masonry-item-title">J-COLE</h3>
+            <p class="masonry-item-description">NO Role Modelz</p>
+          </div>
+        </div>
+        <div class="masonry-item medium">
+          <img src="Justin Bieber .png" alt="Nature image" />
+          <div class="masonry-item-content">
+            <h3 class="masonry-item-title">JUSTIN BIEBER</h3>
+            <p class="masonry-item-description">Changes</p>
+          </div>
+        </div>
+        <div class="masonry-item large">
+          <img
+            src="1c8aa9e6641a202344ed0651103326a9.jpg"
+            alt="Nature
+          image"
+          />
+          <div class="masonry-item-content">
+            <h3 class="masonry-item-title">KANYE WEST</h3>
+            <p class="masonry-item-description">Can't Tell Me Nothing</p>
+          </div>
+        </div>
+        <div class="masonry-item medium">
+          <img src="b.png" alt="Nature image" />
+          <div class="masonry-item-content">
+            <h3 class="masonry-item-title">BOB MARLEY</h3>
+            <p class="masonry-item-description">Stir It Up</p>
+          </div>
+        </div>
+        <div class="masonry-item small">
+          <img src="299b4c77e87d335e65cbc7160f1ef0ae.jpg" alt="Nature image" />
+          <div class="masonry-item-content">
+            <h3 class="masonry-item-title">KENDRICK LAMAR</h3>
+            <p class="masonry-item-description">All The Stars</p>
+          </div>
+        </div>
+
+        <!-- Add more items as needed -->
+        <div class="masonry-item small">
+          <img src="aa6efeb78b391eab49125dad08c9203c.jpg" alt="Nature image" />
+          <div class="masonry-item-content">
+            <h3 class="masonry-item-title">KENDRICK LAMAR</h3>
+            <p class="masonry-item-description">Tv Off</p>
+          </div>
+        </div>
+        <div class="masonry-item small">
+          <img src="edecec41371bed6ec8192ae023f84b0c.jpg" alt="Nature image" />
+          <div class="masonry-item-content">
+            <h3 class="masonry-item-title">J-COLE</h3>
+            <p class="masonry-item-description">Middle Child</p>
+          </div>
+        </div>
+      </div>
+      <div class="masonry-item small">
+        <img src="243ed9b81684807a3a4a16f7526aed1f.jpg" alt="Nature image" />
+        <div class="masonry-item-content">
+          <h3 class="masonry-item-title">KANYE WEST</h3>
+          <p class="masonry-item-description">Gold Digger</p>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    // Optional JavaScript to recalculate item heights on image load
+    document.addEventListener("DOMContentLoaded", function () {
+      const masonryItems = document.querySelectorAll(".masonry-item");
+
+      // Function to set the height span based on actual content height
+      function calculateHeightSpan(item) {
+        const image = item.querySelector("img");
+
+        // Wait for images to load to get correct heights
+        if (image) {
+          if (image.complete) {
+            setItemSpan(item);
+          } else {
+            image.addEventListener("load", () => setItemSpan(item));
+          }
+        } else {
+          setItemSpan(item);
+        }
+      }
+
+      function setItemSpan(item) {
+        const height = item.getBoundingClientRect().height;
+        // Grid row height is 10px, plus gap (16px / 2 = 8px per item)
+        const rowSpan = Math.ceil((height + 8) / (10 + 8));
+        item.style.gridRowEnd = `span ${rowSpan}`;
+      }
+
+      // Calculate spans for all items
+      masonryItems.forEach(calculateHeightSpan);
+
+      // Recalculate on window resize
+      window.addEventListener("resize", function () {
+        masonryItems.forEach(calculateHeightSpan);
+      });
+    });
+  </script>
+</html>
